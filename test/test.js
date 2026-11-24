@@ -41,8 +41,8 @@ const SAMPLES = {
     methods: ["aplmate"],
   },
   soundcloud: {
-    url: "https://soundcloud.com/octobersveryown/drake-gods-plan",
-    methods: ["klickaud"],
+    url: "https://soundcloud.com/forss/flickermood",
+    methods: ["direct", "klickaud"],
   },
   facebook: {
     url: "https://www.facebook.com/watch/?v=10153231379946729",
