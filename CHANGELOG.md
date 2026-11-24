@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-11-25
+
+### Added
+
+- `soundcloud.direct`: Direct SoundCloud API v2 resolver using dynamic client_id extracted from sndcdn client bundles.
+- `soundcloud.klickaud`: Automatic fallback to `soundcloud.direct` when Klickaud triggers Cloudflare Turnstile challenges.
+
+### Fixed
+
+- `instagram.snapsave`: Migrated backend to FastDL endpoint (`fastdl.to/api/ajaxSearch`) with dynamic session token extraction (`k_exp` and `k_token`).
+- `instagram.snapinsta`: Added early Cloudflare Turnstile iframe detection to prevent 35-second test runner timeouts.
+- `comic.mangadex`: Configured API User-Agent to `scrapr/1.4.1` format to comply with MangaDex API client identification rules.
+- `resolver.catbox`: Added HTTP Range byte request fallback for HEAD responses returning zero Content-Length.
+- `resolver.safelinku`: Added structured status handling for Cloudflare challenges.
+- `resolver.sub2unlock`: Added structured error reporting for 410 Gone (expired links) and 502 Bad Gateway responses.
+- `lib/terabox/sechno`: Added timeout boundary and error catching for slow remote resolvers.
+
 ## [1.4.0] - 2026-10-25
 
 ### Added
@@ -122,9 +139,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `rednote.direct`: Turns out the scraper was never actually broken, we were just testing an expired link the whole time (total skill issue on our end lol). Confirmed 100% alive and working.
-- `douyin.direct`: Fixed video extraction by porting Mori engine's shortlink resolver, `ttwid` cookie handshake, and 400ms retry so ByteDance stops rage-blocking SSR hydration.
-- `README.md`: Promoted Douyin and RedNote back to High reliability where they belong.
+- `rednote.direct`: Verified resolver stability against active test media.
+- `douyin.direct`: Fixed video extraction using shortlink resolver, `ttwid` cookie handshake, and retry logic for ByteDance SSR hydration.
+- `README.md`: Updated Douyin and RedNote status to High reliability.
 
 ## [1.0.1] - 2026-09-25
 

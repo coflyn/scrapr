@@ -1,18 +1,18 @@
 # Contributing to scrapr
 
-Thank you for your interest in contributing to scrapr. This project provides lightweight Node.js scrapers for resolving multimedia links.
+scrapr provides lightweight Node.js extractors for resolving multimedia links and direct file streams.
 
 ## Principles
 
-1. **HTTP first**: Always prefer Axios and Cheerio. Avoid headless browsers (Puppeteer, Playwright) unless Cloudflare challenges or bot protections make raw HTTP impossible.
-2. **Standardized schema**: Every scraper method must return the unified JSON response shape.
-3. **Fallback redundancy**: Add alternative scrapers rather than replacing existing working scrapers. Keep multiple methods per platform where possible.
-4. **No invented facts or metrics**: Document actual working behavior, rate limits, and known caveats.
-5. **Content scope**: Accept general multimedia sources only. Adult/NSFW content, malicious links, or credential bypasses rejected to keep package safe and compliant.
+1. HTTP first: Prefer Axios and Cheerio. Avoid headless browsers (Puppeteer, Playwright) unless Cloudflare challenges or bot protections require them.
+2. Standardized schema: Every scraper method must return the unified JSON response shape.
+3. Fallback redundancy: Add alternative scrapers rather than replacing existing working methods. Keep multiple methods per platform where possible.
+4. Documented behavior: Document actual working behavior, rate limits, and known caveats.
+5. Content scope: Accept general multimedia sources only. NSFW content, malicious links, or credential bypasses are rejected.
 
 ---
 
-## Getting Started
+## Getting started
 
 1. Fork the repository on GitHub.
 2. Clone your fork locally:
@@ -27,7 +27,7 @@ Thank you for your interest in contributing to scrapr. This project provides lig
 
 ---
 
-## Project Structure
+## Project structure
 
 ```text
 scrapr/
@@ -41,9 +41,9 @@ scrapr/
 
 ---
 
-## Adding or Fixing a Scraper
+## Adding or fixing a scraper
 
-### 1. Implement Scraper Function
+### 1. Implement scraper function
 
 Place your implementation inside `lib/<platform>/<method>/index.js`:
 
@@ -77,7 +77,7 @@ async function scrape(url) {
 module.exports = { scrape };
 ```
 
-### 2. Export the Scraper
+### 2. Export the scraper
 
 1. Export the new method in `lib/<platform>/index.js`:
    ```javascript
@@ -89,7 +89,7 @@ module.exports = { scrape };
    ```
 2. Ensure the platform is exported in the root `index.js`.
 
-### 3. Response Schema Contract
+### 3. Response schema contract
 
 Every scraper output must conform to this structure:
 
@@ -106,9 +106,9 @@ Every scraper output must conform to this structure:
 
 ---
 
-## Verification & Testing
+## Verification and testing
 
-### 1. Automated Tests
+### 1. Automated tests
 
 Register a valid sample URL in `test/test.js` under `SAMPLES`:
 
@@ -125,7 +125,7 @@ Run the test suite:
 npm test
 ```
 
-### 2. Quick One-Line Test
+### 2. Quick one-line test
 
 Test your scraper directly against a live URL:
 
@@ -140,7 +140,7 @@ Verify that:
 
 ---
 
-## Submitting Changes
+## Submitting changes
 
 1. Create a descriptive branch:
    ```bash

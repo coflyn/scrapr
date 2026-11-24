@@ -31,11 +31,11 @@ _Resolve direct media links, unshorten intermediate links, and extract downloada
 
 ---
 
-> **What is scrapr?** A lightweight media extractor and link resolver. Pass a social media, streaming, or shortlink URL and get direct downloadable streams (MP4, MP3, files) or destination URLs with structured metadata. Not a heavy web crawler or generic HTML scraping framework.
+> scrapr extracts downloadable media streams (MP4, MP3, files) and direct destination links from social media, streaming, and shortlink URLs with structured metadata.
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 npm install @coflyn/scrapr
@@ -49,7 +49,7 @@ npm install git+https://github.com/coflyn/scrapr.git
 
 ---
 
-## 🚀 Quick Start
+## Quick start
 
 ### Single media
 
@@ -194,7 +194,7 @@ async function resolveTikTok(url) {
 
 ---
 
-## 📥 Import
+## Import
 
 ### CommonJS
 
@@ -212,7 +212,7 @@ import { tiktok, spotify, resolver } = require("@coflyn/scrapr");
 
 ---
 
-## 📋 Response Schema
+## Response schema
 
 ### Single media
 
@@ -269,7 +269,7 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 
 ---
 
-## 🔌 API Reference
+## API reference
 
 | Platform                                                                                       | Method                                      | Source Site                                 |
 | :--------------------------------------------------------------------------------------------- | :------------------------------------------ | :------------------------------------------ |
@@ -278,7 +278,8 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 | <img src="https://cdn.simpleicons.org/tiktok/000000" width="16" height="16" /> Douyin          | `douyin.direct(url)`                        | direct page scrape                          |
 | <img src="https://cdn.simpleicons.org/facebook/1877F2" width="16" height="16" /> Facebook      | `facebook.snapsave(url)`                    | snapsave.app                                |
 |                                                                                                | `facebook.fdown(url)`                       | fdown.net                                   |
-| <img src="https://cdn.simpleicons.org/soundcloud/FF5500" width="16" height="16" /> SoundCloud  | `soundcloud.klickaud(url)`                  | klickaud.org                                |
+| <img src="https://cdn.simpleicons.org/soundcloud/FF5500" width="16" height="16" /> SoundCloud  | `soundcloud.direct(url)`                    | api-v2.soundcloud.com                       |
+|                                                                                                | `soundcloud.klickaud(url)`                  | klickaud.org                                |
 | <img src="https://cdn.simpleicons.org/tiktok/000000" width="16" height="16" /> TikTok          | `tiktok.snaptik(url)`                       | snaptik.app                                 |
 |                                                                                                | `tiktok.tiktokio(url)`                      | tiktokio.com                                |
 |                                                                                                | `tiktok.savetik(url)`                       | savetik.co                                  |
@@ -345,16 +346,17 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 
 ---
 
-## ⚡ Performance
+## Performance
 
 | Platform    | Scraper              | Avg Time  | Reliability | Notes                                                   |
 | ----------- | -------------------- | --------- | ----------- | ------------------------------------------------------- |
-| Apple Music | `aplmate`            | ~3-5s     | ⚪ Medium   | Turnstile bypass, sometimes noise                       |
+| Apple Music | `aplmate`            | ~3-5s     | ⚪ Medium   | Turnstile bypass, occasionally slow                     |
 | Bilibili    | `direct`             | ~0.3-0.5s | 🟢 High     | Direct Bilibili view/playurl API                        |
 | Douyin      | `direct`             | ~1-2s     | 🟢 High     | Direct iesdouyin SSR + ttwid handshake + WAF solver     |
 | Facebook    | `snapsave`           | ~4-8s     | 🟢 High     | Packed JS unpacker, dual stream                         |
 | Facebook    | `fdown`              | ~8-15s    | 🟡 Medium   | Puppeteer + Chrome, Cloudflare bypass                   |
-| SoundCloud  | `klickaud`           | ~4-6s     | 🟢 High     | Dynamic CSRF + SSE capability grant                     |
+| SoundCloud  | `direct`             | ~0.5-1s   | 🟢 High     | Dynamic client_id + API v2 resolver                     |
+| SoundCloud  | `klickaud`           | ~4-6s     | 🟢 High     | Dynamic CSRF with direct fallback                       |
 | TikTok      | `tiktokio`           | ~1-2s     | 🟢 High     | JSON API, rich metadata (supports `tt.site`)            |
 | TikTok      | `snaptik`            | ~0.5-2s   | 🟢 High     | Challenge-response AES, IP-safe (supports `tt.site`)    |
 | TikTok      | `ssstik`             | ~1-2s     | 🟢 High     | Axios + Cheerio, lightweight (supports `tt.site`)       |
@@ -363,10 +365,10 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 | YouTube     | `ytmp3`              | ~6-10s    | 🟢 High     | Init + poll, reliable                                   |
 | YouTube     | `ytmp3gg`            | ~1-3s     | 🟢 High     | Fast direct API scraper                                 |
 | YouTube     | `playlist`           | ~2-3s     | 🟢 High     | Parsed via ytInitialData lockupViewModel                |
-| Instagram   | `direct`             | ~0.5-1s   | 🟢 High     | Native embed captioned JSON, zero 3rd party             |
+| Instagram   | `direct`             | ~0.5-1s   | 🟢 High     | Native embed captioned JSON, zero third-party           |
 | Instagram   | `indown`             | ~1-2s     | 🟢 High     | Direct indown.net API, zero Cloudflare block            |
-| Instagram   | `snapsave`           | ~0.2-1s   | 🟢 High     | Obfuscated script unpacker & rapidcdn stream            |
-| Instagram   | `snapinsta`          | ~10-15s   | 🟢 High     | Playwright stealth + auto-detect system Chrome          |
+| Instagram   | `snapsave`           | ~0.2-1s   | 🟢 High     | FastDL backend + SnapCDN direct download links          |
+| Instagram   | `snapinsta`          | ~3-8s     | 🟡 Medium   | Playwright stealth with early Turnstile detection       |
 | Pinterest   | `direct`             | ~0.5-1s   | 🟢 High     | Direct page parsing + pinimg extraction                 |
 | Pinterest   | `pindown`            | ~1-2s     | 🟢 High     | AES-256-CBC challenge solver & dynamic seed             |
 | Bandcamp    | `direct`             | ~0.5-1s   | 🟢 High     | Direct Bandcamp tralbum data & stream extraction        |
@@ -382,7 +384,7 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 | Resolver    | `safelinku`          | ~2.5-4s   | 🟢 High     | Gateway API handshake & file auto-resolve               |
 | Resolver    | `unshorten`          | ~0.5-1.5s | 🟢 High     | HTTP redirection chain & file auto-resolve              |
 | Resolver    | `pixeldrain`         | ~0.3-0.8s | 🟢 High     | REST API info/stat & direct link extraction             |
-| Resolver    | `catbox`             | ~0.5-1.2s | 🟢 High     | Direct file & collection scraping                       |
+| Resolver    | `catbox`             | ~0.5-1.2s | 🟢 High     | Direct file & collection scraping with Range fallback   |
 | Resolver    | `gdrive`             | ~0.5-1.0s | 🟢 High     | File ID extraction, title & CDN download link           |
 | Resolver    | `krakenfiles`        | ~1.0-1.5s | 🟢 High     | Page metadata, file size & download link                |
 | Resolver    | `doodstream`         | ~0.8-1.5s | 🟡 Medium   | Pass token extraction (subject to WAF)                  |
@@ -411,19 +413,19 @@ For `youtube.playlist` and `bandcamp.bandcampdownloader`:
 
 ---
 
-## 🛠️ Error Handling
+## Error handling
 
-| Error                                 | Likely Cause                 | Fix                                |
-| ------------------------------------- | ---------------------------- | ---------------------------------- |
-| `Request failed with status code 4xx` | Upstream changed or blocked  | Try alternate scraper              |
-| `Could not extract CSRF token`        | Page structure changed       | [Report issue](#-issues--requests) |
-| `No download links found`             | Private content or dead link | Check URL accessibility            |
-| `socket hang up` / `ETIMEDOUT`        | Network issue / rate limit   | Retry with delay or proxy          |
-| `Cannot read properties of undefined` | Parser mismatch              | [Report issue](#-issues--requests) |
+| Error                                 | Likely Cause                 | Fix                                   |
+| ------------------------------------- | ---------------------------- | ------------------------------------- |
+| `Request failed with status code 4xx` | Upstream changed or blocked  | Try alternate scraper                 |
+| `Could not extract CSRF token`        | Page structure changed       | [Report issue](#issues-and-requests)  |
+| `No download links found`             | Private content or dead link | Check URL accessibility               |
+| `socket hang up` / `ETIMEDOUT`        | Network issue / rate limit   | Retry with delay or proxy             |
+| `Cannot read properties of undefined` | Parser mismatch              | [Report issue](#issues-and-requests)  |
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### Global timeout
 
@@ -442,7 +444,7 @@ axios.defaults.httpsAgent = new HttpsProxyAgent("http://proxy:8080");
 
 ---
 
-## 🗂️ Folder Structure
+## Folder structure
 
 ```text
 scrapr/
@@ -456,10 +458,10 @@ scrapr/
 
 ---
 
-## 🧩 Prerequisites
+## Prerequisites
 
-- **Node.js** >= 16.x
-- **npm** or **yarn**
+- Node.js >= 16.x
+- npm or yarn
 
 ### Runtime dependencies
 
@@ -470,7 +472,7 @@ scrapr/
 
 ### Optional: Headless browser fallback
 
-Most scrapers use lightweight HTTP + DOM parsing only. Some require a browser for Cloudflare bypass:
+Most scrapers use HTTP requests and DOM parsing directly. Several endpoints require a browser for Cloudflare bypass:
 
 ```bash
 # For savetik (TikTok) & fdown (Facebook): requires Google Chrome installed
@@ -483,29 +485,29 @@ npm install playwright
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details, response schemas, and verification instructions.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details, response schemas, and verification instructions.
 
 All contributors must adhere to [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ---
 
-## 🔒 Security
+## Security
 
-For security vulnerabilities and responsible disclosure, please refer to [SECURITY.md](SECURITY.md).
-
----
-
-## 💬 Issues & Requests
-
-If you encounter any issues, broken scrapers, or request errors (which can happen frequently as source web pages update their endpoints), please open an issue.
-
-You can also open an issue to request support for a new platform or scraper.
+For security vulnerabilities and responsible disclosure, refer to [SECURITY.md](SECURITY.md).
 
 ---
 
-## ⚖️ Disclaimer & Removal Requests
+## Issues and requests
+
+Open an issue if you encounter broken scrapers, changed upstream markup, or request failures.
+
+You can also open an issue to suggest support for a new platform or scraper.
+
+---
+
+## Disclaimer and removal requests
 
 ### Upstream disclaimer
 
@@ -513,10 +515,10 @@ This project is an open-source library that parses publicly available data. Sour
 
 ### Service owner takedown policy
 
-If you are the owner, operator, or authorized representative of any website or service supported in this project and would like your service removed from this repository, please [open an issue](https://github.com/coflyn/scrapr/issues) with the title prefix `[Removal Request]`. We respect website operators and will promptly honor removal requests.
+If you are the owner, operator, or authorized representative of any website or service supported in this project and want your service removed, open an issue with the title prefix `[Removal Request]`. Removal requests are honored promptly.
 
 ---
 
-## 📄 License
+## License
 
-MIT - (c) 2026 coflyn
+MIT (c) 2026 coflyn
